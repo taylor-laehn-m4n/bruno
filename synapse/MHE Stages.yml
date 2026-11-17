@@ -1,0 +1,22 @@
+info:
+  name: MHE Stages
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/mhe/stage"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{ \"stages\": [{ \"plate\": \"<lpid that doesn't exist>\", \"stageLocation\": \"<any value>\" }] }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

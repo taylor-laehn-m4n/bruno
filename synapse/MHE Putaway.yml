@@ -1,0 +1,47 @@
+info:
+  name: MHE Putaway
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/mhe/putaway"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "requestID": "bruno-putaway-001",
+        "puts": [
+          {
+            "taskId": 9994951,
+            "subtaskId": "AAASKYAAHAAAOdmAAB",
+            "location": "9T8HHJ",
+            "user": "9CLFXTW1",
+            "lpid": "999467808307307"
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const loggedInAt = bru.getVar("loggedInAt");
+        if (!loggedInAt || Date.now() - loggedInAt > 4 * 60 * 1000) {
+          const login = await bru.runRequest("API -auth-login-");
+          if (login.status !== 200) {
+            throw new Error(`Login failed: ${login.status}`);
+          }
+          bru.setVar("loggedInAt", Date.now());
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
