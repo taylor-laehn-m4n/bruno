@@ -1,0 +1,50 @@
+info:
+  name: MHE Replenish
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/mhe/replenish"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "picks": [
+          {
+            "taskId": 9972714,
+            "subtaskId": "AAASTFAAAAAACfmAAR",
+            "pickedLp": "999279976429244",
+            "item": "9R83F88DMF",
+            "quantity": 5,
+            "pickLocation": "9MUMUD",
+            "uom": "EA",
+            "pickType": "F",
+            "user": "9WLPW8SI"
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const loggedInAt = bru.getVar("loggedInAt");
+        if (!loggedInAt || Date.now() - loggedInAt > 4 * 60 * 1000) {
+          const login = await bru.runRequest("API -auth-login-");
+          if (login.status !== 200) {
+            throw new Error(`Login failed: ${login.status}`);
+          }
+          bru.setVar("loggedInAt", Date.now());
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
