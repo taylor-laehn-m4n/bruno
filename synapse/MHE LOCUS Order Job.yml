@@ -1,0 +1,39 @@
+info:
+  name: MHE LOCUS Order Job
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/mhe/locus/order-job"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "eventtype": "NEW",
+        "taskid": 9928753
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const loggedInAt = bru.getVar("loggedInAt");
+        if (!loggedInAt || Date.now() - loggedInAt > 4 * 60 * 1000) {
+          const login = await bru.runRequest("API -auth-login-");
+          if (login.status !== 200) {
+            throw new Error(`Login failed: ${login.status}`);
+          }
+          bru.setVar("loggedInAt", Date.now());
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
