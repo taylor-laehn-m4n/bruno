@@ -7,3 +7,29 @@ variables:
   - secret: true
     name: password
     description: ""
+  - name: facility
+    value: ""
+  - name: custId
+    value: ""
+  - name: item
+    value: ""
+  - name: location
+    value: ""
+  - name: rma
+    value: ""
+  - name: returnLpid
+    value: ""
+  - name: returnRequestId
+    value: ""
+  - name: loadNo
+    value: ""
+  - name: shippingPlate
+    value: ""
+  - name: fromLpId
+    value: ""
+  - name: door
+    value: ""
+  - name: trackingNo
+    value: ""
+  - name: taskId
+    value: ""
